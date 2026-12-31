@@ -23,6 +23,14 @@ so the transfer is encrypted.
 
 Your server address, username and login token are stored in the operating system's secure credential store.
 
+## Show cues (optional)
+
+Show cues are off by default. If you turn them on, Sheetopia answers requests on a port of your device: they can open
+scores, play setlists and turn pages, and they are told the title, key and page of the score on screen. Only your own
+device is answered unless you also turn on "Answer other devices", which answers every device on your network, with no
+password. A cue can name an address to fetch a score from; Sheetopia then downloads that file and adds it to your
+library.
+
 ## Update checks
 
 Builds distributed outside of app stores check GitHub for new releases and can download them. GitHub receives your IP

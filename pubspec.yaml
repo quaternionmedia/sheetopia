@@ -61,6 +61,7 @@ dependencies:
       url: https://github.com/juho05/desktop_drop
       ref: c25a6419f349da353d98a2285e89a4cd2216b67c
   cross_file: ^0.3.5+2
+  crypto: ^3.0.6
   perfect_freehand: ^2.5.2+1
   material_symbols_icons: ^4.2951.0
   material_ui: ^1.4.0

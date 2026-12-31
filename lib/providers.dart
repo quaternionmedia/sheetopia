@@ -9,6 +9,7 @@
 import 'package:flutter_system_integration/flutter_system_integration.dart';
 import 'package:provider/provider.dart';
 import 'package:provider/single_child_widget.dart';
+import 'package:sheetopia/data/repositories/family/family_repository.dart';
 import 'package:sheetopia/data/repositories/importexport/importexport_repository.dart';
 import 'package:sheetopia/data/repositories/keyvalue/key_value_repository.dart';
 import 'package:sheetopia/data/repositories/logger/log_repository.dart';
@@ -25,10 +26,12 @@ import 'package:sheetopia/data/services/pdf_validation_service.dart';
 import 'package:sheetopia/data/services/score_processing/score_processing_service.dart';
 import 'package:sheetopia/data/services/sync/sync_service.dart';
 import 'package:sheetopia/data/services/thumbnail_service.dart';
+import 'package:sheetopia/routing/router.dart';
 import 'package:sheetopia/system_integration.dart';
 
 Future<List<SingleChildWidget>> createProviders({
   required LogRepository logRepository,
+  List<String> args = const [],
 }) async {
   final database = Database();
   await database.open();
@@ -88,6 +91,23 @@ Future<List<SingleChildWidget>> createProviders({
     Provider(
       create: (context) =>
           SetlistsRepository(db: context.read(), scoresRepo: context.read()),
+      lazy: false,
+    ),
+    ChangeNotifierProvider<FamilyRepository?>(
+      create: (context) => FamilyRepository(
+        scores: context.read(),
+        setlists: context.read(),
+        settings: settings.family,
+        go: (location) => goRouter.go(location),
+        location: () =>
+            goRouter.routerDelegate.currentConfiguration.uri.toString(),
+        version: const String.fromEnvironment(
+          "FLUTTER_BUILD_NAME",
+          defaultValue: "0",
+        ),
+        binding: familyBindingOf(args),
+      ),
+      // answers a show from the start
       lazy: false,
     ),
     Provider(

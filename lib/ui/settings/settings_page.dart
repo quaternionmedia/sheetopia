@@ -43,6 +43,13 @@ class SettingsPage extends StatelessWidget {
               },
             ),
             ListTile(
+              title: const Text("Show Cues"),
+              trailing: const Icon(Symbols.chevron_right),
+              onTap: () {
+                context.go("/settings/showCues");
+              },
+            ),
+            ListTile(
               title: const Text("Appearance"),
               trailing: const Icon(Symbols.chevron_right),
               onTap: () {
