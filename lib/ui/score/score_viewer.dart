@@ -13,6 +13,7 @@ import 'package:go_router/go_router.dart';
 import 'package:material_symbols_icons/symbols.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
+import 'package:sheetopia/data/repositories/family/family_repository.dart';
 import 'package:sheetopia/data/repositories/settings/appearance.dart';
 import 'package:sheetopia/data/repositories/settings/page_crop.dart';
 import 'package:sheetopia/data/repositories/settings/page_turning.dart';
@@ -28,6 +29,7 @@ import 'package:sheetopia/ui/score/chrome/page_sheet.dart';
 import 'package:sheetopia/ui/score/chrome/play_session.dart';
 import 'package:sheetopia/ui/score/chrome/sequence_bubble.dart';
 import 'package:sheetopia/ui/score/chrome/view_options_dialog.dart';
+import 'package:sheetopia/ui/score/family_viewer.dart';
 import 'package:sheetopia/ui/score/pdf_view.dart';
 import 'package:sheetopia/ui/score/score_sequence.dart';
 import 'package:sheetopia/ui/score/score_viewmodel.dart';
@@ -128,6 +130,10 @@ class _ScoreViewerState extends State<_ScoreViewer>
 
   late final AnnotationMode _annotation;
 
+  // What a show's cue reads and moves; absent where no show is answered.
+  FamilyRepository? _family;
+  ScoreFamilyViewer? _familyViewer;
+
   @override
   void initState() {
     super.initState();
@@ -161,6 +167,9 @@ class _ScoreViewerState extends State<_ScoreViewer>
     _pageChangeSub = _viewModel.pageChangedStream.listen(
       _triggerPageTurnHighlight,
     );
+    _family = Provider.of<FamilyRepository?>(context, listen: false);
+    _familyViewer = ScoreFamilyViewer(_viewModel, _annotation);
+    _family?.attach(_familyViewer!);
   }
 
   @override
@@ -182,6 +191,7 @@ class _ScoreViewerState extends State<_ScoreViewer>
   @override
   void dispose() {
     _pageChangeSub?.cancel();
+    _family?.detach(_familyViewer!);
     _viewModel.dispose();
     _annotation.dispose();
     _pageTurnHighlightController.dispose();

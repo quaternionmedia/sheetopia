@@ -40,7 +40,7 @@ import 'package:sheetopia/utils/week_start.dart';
 import 'package:sheetopia/window_listener.dart';
 import 'package:window_manager/window_manager.dart';
 
-Future<void> main() async {
+Future<void> main([List<String> args = const []]) async {
   WidgetsFlutterBinding.ensureInitialized();
 
   LogRepository logRepository = LogRepository();
@@ -79,7 +79,7 @@ Future<void> main() async {
 
   final List<SingleChildWidget> providers;
   try {
-    providers = await createProviders(logRepository: logRepository);
+    providers = await createProviders(logRepository: logRepository, args: args);
   } catch (e, st) {
     Log.error("Failed to start the app", e: e, st: st);
     runApp(

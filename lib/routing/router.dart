@@ -6,6 +6,7 @@
  * file, You can obtain one at https://mozilla.org/MPL/2.0/.
  */
 
+import 'package:flutter/foundation.dart';
 import 'package:flutter_system_integration/flutter_system_integration.dart';
 import 'package:go_router/go_router.dart';
 import 'package:provider/provider.dart';
@@ -30,6 +31,7 @@ import 'package:sheetopia/ui/setlists/setlist_detail_page.dart';
 import 'package:sheetopia/ui/setlists/setlist_play_page.dart';
 import 'package:sheetopia/ui/settings/appearance_page.dart';
 import 'package:sheetopia/ui/settings/debug_page.dart';
+import 'package:sheetopia/ui/settings/family_page.dart';
 import 'package:sheetopia/ui/settings/importexport_page.dart';
 import 'package:sheetopia/ui/settings/logs/choose_log_session_page.dart';
 import 'package:sheetopia/ui/settings/logs/log_details_page.dart';
@@ -97,6 +99,8 @@ GoRouter get goRouter {
               GoRoute(
                 path: 'play',
                 builder: (context, state) => SetlistPlayPage(
+                  // A show's cue plays a setlist from another entry in place.
+                  key: ValueKey(state.uri.toString()),
                   setlistId: state.pathParameters["setlistId"]!,
                   startIndex: int.tryParse(
                     state.uri.queryParameters["startIndex"] ?? "",
@@ -217,6 +221,10 @@ GoRouter get goRouter {
                     ],
                   ),
                 ],
+              ),
+              GoRoute(
+                path: "showCues",
+                builder: (context, state) => const FamilyPage(),
               ),
               GoRoute(
                 path: "appearance",

@@ -10,6 +10,7 @@ import 'package:flutter_system_integration/flutter_system_integration.dart';
 import 'package:sheetopia/data/repositories/keyvalue/key_value_repository.dart';
 import 'package:sheetopia/data/repositories/logger/log.dart';
 import 'package:sheetopia/data/repositories/settings/appearance.dart';
+import 'package:sheetopia/data/repositories/settings/family.dart';
 import 'package:sheetopia/data/repositories/settings/logging.dart';
 import 'package:sheetopia/data/repositories/settings/page_crop.dart';
 import 'package:sheetopia/data/repositories/settings/page_sheet.dart';
@@ -22,6 +23,7 @@ class SettingsRepository {
   final PageTurningSettings pageTurning;
   final PageCropSettings pageCrop;
   final PageSheetSettings pageSheet;
+  final FamilySettings family;
   final VersionCheckingSettings versionChecking;
 
   SettingsRepository({required KeyValueRepository keyValueRepository})
@@ -32,6 +34,7 @@ class SettingsRepository {
       pageTurning = PageTurningSettings(keyValueRepository: keyValueRepository),
       pageCrop = PageCropSettings(keyValueRepository: keyValueRepository),
       pageSheet = PageSheetSettings(keyValueRepository: keyValueRepository),
+      family = FamilySettings(keyValueRepository: keyValueRepository),
       versionChecking = VersionCheckingSettings(
         config: systemIntegrationConfig,
         keyValue: keyValueRepository,
@@ -45,6 +48,7 @@ class SettingsRepository {
       pageTurning.load(),
       pageCrop.load(),
       pageSheet.load(),
+      family.load(),
       versionChecking.load(),
     ]);
   }
@@ -54,6 +58,7 @@ class SettingsRepository {
     pageTurning.dispose();
     pageCrop.dispose();
     pageSheet.dispose();
+    family.dispose();
     versionChecking.dispose();
     logging.dispose();
   }

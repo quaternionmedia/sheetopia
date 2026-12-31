@@ -44,6 +44,7 @@ Available on: [Windows](#windows), [macOS](#macos), [Linux](#linux), [Android](#
 - [x] Turn pages using MIDI controllers
     - [x] Local/USB MIDI
     - [x] Bluetooth MIDI (incl. BLE)
+- [x] [Take cues from a show](docs/show-cues.md): a show's hub opens scores, plays setlists and turns pages
 - [x] Optional half-page turn mode with movable split
 - [x] [Sync your sheet music across your devices](https://github.com/juho05/sheetopia-sync)
 - [x] Full offline support

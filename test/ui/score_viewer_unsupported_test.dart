@@ -16,9 +16,11 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:path_provider_platform_interface/path_provider_platform_interface.dart';
 import 'package:plugin_platform_interface/plugin_platform_interface.dart';
 import 'package:provider/provider.dart';
+import 'package:sheetopia/data/repositories/family/family_repository.dart';
 import 'package:sheetopia/data/repositories/keyvalue/key_value_repository.dart';
 import 'package:sheetopia/data/repositories/midi/midi_repository.dart';
 import 'package:sheetopia/data/repositories/scores/scores_repository.dart';
+import 'package:sheetopia/data/repositories/setlists/setlists_repository.dart';
 import 'package:sheetopia/data/repositories/settings/settings_repository.dart';
 import 'package:sheetopia/data/services/database/database.dart';
 import 'package:sheetopia/data/services/database/scores_table.dart';
@@ -153,8 +155,9 @@ void main() {
   Future<void> pumpScore(
     WidgetTester tester,
     String id,
-    FileType fileType,
-  ) async {
+    FileType fileType, {
+    FamilyRepository? family,
+  }) async {
     late MidiRepository midi;
     // the database and the score directory are real IO, which the fake clock
     // of a widget test never lets finish
@@ -171,6 +174,8 @@ void main() {
           Provider<ScoresRepository>.value(value: scoresRepo),
           Provider<SettingsRepository>.value(value: settings),
           Provider<MidiRepository>.value(value: midi),
+          if (family != null)
+            ChangeNotifierProvider<FamilyRepository?>.value(value: family),
         ],
         child: MaterialApp(home: ScorePage(scoreId: id)),
       ),
@@ -188,5 +193,31 @@ void main() {
       findsOneWidget,
     );
     expect(find.text("File type: from-the-future"), findsOneWidget);
+  });
+
+  testWidgets("the viewer tells a show which score is open", (tester) async {
+    final family = FamilyRepository(
+      scores: scoresRepo,
+      setlists: SetlistsRepository(db: db, scoresRepo: scoresRepo),
+      settings: settings.family,
+      go: (_) {},
+      location: () => "/scores/a",
+      version: "0",
+    );
+    addTearDown(family.dispose);
+    Map<String, Object?> state() =>
+        family.member.snapshot()["state"] as Map<String, Object?>;
+
+    await pumpScore(
+      tester,
+      "a",
+      FileType.byName("from-the-future"),
+      family: family,
+    );
+    expect(state()["score"], {"id": "a", "title": "Title a", "key": null});
+
+    await tester.pumpWidget(const SizedBox());
+    await tester.pump();
+    expect(state()["score"], isNull);
   });
 }

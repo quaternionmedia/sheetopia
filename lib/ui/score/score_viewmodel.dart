@@ -11,6 +11,7 @@ import 'dart:io';
 
 import 'package:material_ui/material_ui.dart';
 import 'package:sheetopia/data/repositories/midi/midi_repository.dart';
+import 'package:sheetopia/data/repositories/scores/musical_key.dart';
 import 'package:sheetopia/data/repositories/scores/score.dart';
 import 'package:sheetopia/data/repositories/scores/scores_repository.dart';
 import 'package:sheetopia/data/services/database/scores_table.dart';
@@ -32,6 +33,8 @@ class ScoreViewModel extends ChangeNotifier {
   Color? get scoreBackground => _score?.backgroundColor;
 
   String? get title => _score?.title;
+
+  MusicalKey? get musicalKey => _score?.musicalKey;
 
   // incremented on every successful switch, so a reprise (same id, same file)
   // still restarts the document
